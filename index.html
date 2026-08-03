@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hash Eat — Talagang City | Love at First Bite</title>
+<meta name="description" content="Hash Eat Talagang City — smoky grills, loaded burgers, fresh-fired pizza & wraps. GPO Chowk, Talagang. Order via call or WhatsApp.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#15110d;
+    --ink-2:#0b0805;
+    --card:#201a14;
+    --card-2:#241d16;
+    --ember:#e8541f;
+    --ember-2:#ff7a3d;
+    --gold:#e6a93a;
+    --cream:#f5ecdf;
+    --muted:#b8a999;
+    --line:rgba(245,236,223,0.12);
+    --maxw:1180px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;height:auto;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:1.05;
+  }
+  .script{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'Work Sans',sans-serif;
+    font-size:0.78rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"#";color:var(--ember);font-weight:800;}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:0.95rem;
+    letter-spacing:0.02em;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .25s ease, background .25s ease, border-color .25s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-fire{
+    background:linear-gradient(135deg,var(--ember),var(--ember-2));
+    color:#170d08;
+    box-shadow:0 10px 30px -10px rgba(232,84,31,0.7);
+  }
+  .btn-ghost{
+    background:transparent;
+    border-color:rgba(245,236,223,0.35);
+    color:var(--cream);
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:18px 0;
+    transition:background .3s ease, padding .3s ease, box-shadow .3s ease;
+  }
+  header.scrolled{
+    background:rgba(11,8,5,0.92);
+    backdrop-filter:blur(10px);
+    padding:12px 0;
+    box-shadow:0 8px 30px -10px rgba(0,0,0,0.6);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Anton',sans-serif;font-size:1.25rem;letter-spacing:0.02em;}
+  .logo .hash{color:var(--ember);font-family:'Caveat',cursive;font-size:1.7rem;transform:rotate(-6deg);display:inline-block;}
+  .nav-links{display:flex;gap:32px;font-size:0.9rem;font-weight:600;letter-spacing:0.02em;}
+  .nav-links a{opacity:0.85;position:relative;padding-bottom:4px;}
+  .nav-links a:hover{opacity:1;color:var(--gold);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .nav-phone{font-size:0.85rem;font-weight:600;color:var(--muted);display:none;}
+  .menu-toggle{display:none;background:none;border:none;color:var(--cream);font-size:1.6rem;cursor:pointer;}
+
+  @media (max-width:860px){
+    .nav-links{
+      position:fixed;inset:0 0 0 auto;width:78%;max-width:320px;
+      background:var(--ink-2);
+      flex-direction:column;
+      padding:100px 32px 32px;
+      gap:26px;
+      transform:translateX(100%);
+      transition:transform .35s ease;
+      border-left:1px solid var(--line);
+      font-size:1.1rem;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .menu-toggle{display:block;}
+    .nav-phone{display:none !important;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    padding:140px 0 90px;
+    background:
+      linear-gradient(180deg, rgba(11,8,5,0.35) 0%, rgba(11,8,5,0.55) 45%, var(--ink) 96%),
+      url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?fm=jpg&q=70&w=2000&auto=format&fit=crop') center 62% / cover no-repeat;
+  }
+  .hero-hash{
+    position:absolute;
+    top:-40px; right:-20px;
+    font-family:'Anton',sans-serif;
+    font-size:min(60vw,620px);
+    line-height:1;
+    color:rgba(245,236,223,0.045);
+    z-index:0;
+    pointer-events:none;
+    user-select:none;
+  }
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(21,17,13,0.6);
+    border:1px solid var(--line);
+    padding:8px 16px;border-radius:999px;
+    font-size:0.8rem;font-weight:600;color:var(--gold);
+    margin-bottom:22px;
+    backdrop-filter:blur(6px);
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    color:var(--cream);
+    text-shadow:0 10px 40px rgba(0,0,0,0.5);
+  }
+  .hero h1 .fire{color:var(--ember-2);}
+  .hero p.lead{
+    max-width:480px;
+    color:var(--muted);
+    font-size:1.05rem;
+    margin:22px 0 32px;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;}
+  .hero-side{
+    background:rgba(21,17,13,0.72);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px;
+    backdrop-filter:blur(10px);
+  }
+  .rating-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .rating-num{font-family:'Anton',sans-serif;font-size:2.1rem;color:var(--gold);}
+  .stars{color:var(--gold);letter-spacing:2px;font-size:1rem;}
+  .rating-sub{font-size:0.82rem;color:var(--muted);}
+  .hero-side hr{border:none;border-top:1px solid var(--line);margin:16px 0;}
+  .info-line{display:flex;gap:10px;font-size:0.88rem;color:var(--muted);margin-bottom:10px;align-items:flex-start;}
+  .info-line b{color:var(--cream);font-weight:600;}
+  .status-dot{width:8px;height:8px;border-radius:50%;background:var(--ember);display:inline-block;margin-right:6px;box-shadow:0 0 0 4px rgba(232,84,31,0.2);}
+
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero{padding:120px 0 60px;}
+  }
+
+  /* ===== MARQUEE ===== */
+  .marquee{
+    background:var(--ember);
+    color:#170d08;
+    overflow:hidden;
+    white-space:nowrap;
+    padding:12px 0;
+    font-family:'Anton',sans-serif;
+    font-size:1rem;
+    letter-spacing:0.03em;
+  }
+  .marquee-track{display:inline-block;padding-left:100%;animation:scrollLeft 28s linear infinite;}
+  .marquee-track span{margin:0 22px;}
+  @keyframes scrollLeft{ 0%{transform:translateX(0);} 100%{transform:translateX(-100%);} }
+  @media (prefers-reduced-motion: reduce){ .marquee-track{animation:none;padding-left:0;} }
+
+  /* ===== SECTION shared ===== */
+  section{padding:96px 0;position:relative;}
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(2rem,4.5vw,3.2rem);color:var(--cream);}
+  .section-head p{color:var(--muted);margin-top:16px;font-size:1.02rem;}
+
+  /* ===== ABOUT ===== */
+  .about{background:var(--ink-2);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .about-img{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    aspect-ratio:4/5;
+  }
+  .about-img img{width:100%;height:100%;object-fit:cover;}
+  .about-img::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 60%, rgba(11,8,5,0.75));
+  }
+  .about-stat{
+    position:absolute;bottom:22px;left:22px;z-index:2;
+    background:rgba(21,17,13,0.75);
+    border:1px solid var(--line);
+    padding:14px 18px;border-radius:14px;
+    backdrop-filter:blur(8px);
+  }
+  .about-stat .num{font-family:'Anton',sans-serif;font-size:1.6rem;color:var(--gold);}
+  .about-stat .lbl{font-size:0.78rem;color:var(--muted);}
+  .about-copy p{color:var(--muted);margin-bottom:18px;font-size:1.03rem;}
+  .about-copy p b{color:var(--cream);}
+  .tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .tag-chip{
+    font-size:0.82rem;font-weight:600;color:var(--gold);
+    border:1px solid rgba(230,169,58,0.35);
+    padding:7px 14px;border-radius:999px;
+  }
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* ===== CATEGORIES ===== */
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .cat-card{
+    position:relative;
+    border-radius:18px;
+    overflow:hidden;
+    aspect-ratio:3/3.6;
+    background:var(--card);
+    border:1px solid var(--line);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .cat-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -18px rgba(0,0,0,0.65);}
+  .cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .cat-card:hover img{transform:scale(1.06);}
+  .cat-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(11,8,5,0.05) 30%, rgba(11,8,5,0.92) 92%);
+  }
+  .cat-text{position:absolute;left:20px;right:20px;bottom:18px;}
+  .cat-text .tagname{
+    font-family:'Anton',sans-serif;
+    font-size:1.3rem;
+    color:var(--cream);
+  }
+  .cat-text .tagname::before{content:"#";color:var(--ember-2);}
+  .cat-text .sub{font-size:0.82rem;color:var(--muted);margin-top:4px;}
+  .menu-note{
+    margin-top:36px;
+    display:flex;align-items:center;gap:12px;
+    color:var(--muted);font-size:0.92rem;
+    border-top:1px solid var(--line);padding-top:24px;
+  }
+  @media (max-width:860px){ .cat-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .cat-grid{grid-template-columns:1fr;} }
+
+  /* ===== SIGNATURES ===== */
+  .signatures{background:var(--ink-2);}
+  .sig-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+  }
+  .sig-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .sig-img{aspect-ratio:1/1;overflow:hidden;}
+  .sig-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .sig-card:hover .sig-img img{transform:scale(1.08);}
+  .sig-body{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1;}
+  .sig-name{font-family:'Anton',sans-serif;font-size:1.05rem;letter-spacing:0.01em;color:var(--cream);}
+  .sig-price{color:var(--gold);font-weight:700;font-size:1.1rem;font-family:'Anton',sans-serif;}
+  .sig-desc{color:var(--muted);font-size:0.85rem;line-height:1.5;}
+  @media (max-width:900px){ .sig-grid{grid-template-columns:repeat(2,1fr);} }
+
+  /* ===== VISIT / CONTACT ===== */
+  .visit{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(232,84,31,0.14), transparent 45%),
+      var(--ink);
+  }
+  .visit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;}
+  .visit-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:36px;
+  }
+  .visit-card h3{font-size:1.5rem;color:var(--cream);margin-bottom:22px;}
+  .visit-row{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);}
+  .visit-row:first-of-type{border-top:none;}
+  .visit-ic{
+    width:40px;height:40px;border-radius:10px;
+    background:rgba(232,84,31,0.14);
+    color:var(--ember-2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;flex-shrink:0;
+  }
+  .visit-row b{display:block;color:var(--cream);font-size:0.95rem;margin-bottom:3px;}
+  .visit-row span{color:var(--muted);font-size:0.9rem;}
+  .visit-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;}
+
+  .hours-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:36px;
+    height:fit-content;
+  }
+  .hours-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:0.92rem;}
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row span:first-child{color:var(--muted);}
+  .hours-row span:last-child{color:var(--cream);font-weight:600;}
+  .open-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(232,84,31,0.14);
+    color:var(--ember-2);
+    padding:8px 16px;border-radius:999px;
+    font-size:0.85rem;font-weight:700;margin-bottom:22px;
+  }
+  @media (max-width:900px){ .visit-grid{grid-template-columns:1fr;} }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--ink-2);
+    border-top:1px solid var(--line);
+    padding:52px 0 28px;
+  }
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-bottom:36px;}
+  .foot-brand .logo{margin-bottom:12px;}
+  .foot-brand p{color:var(--muted);font-size:0.9rem;max-width:280px;}
+  .foot-links{display:flex;gap:60px;flex-wrap:wrap;}
+  .foot-col h4{font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+  .foot-col a{display:block;color:var(--muted);font-size:0.92rem;margin-bottom:10px;}
+  .foot-col a:hover{color:var(--cream);}
+  .foot-bottom{
+    border-top:1px solid var(--line);
+    padding-top:22px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:0.82rem;color:var(--muted);
+  }
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header id="siteHeader">
+  <div class="wrap nav-row">
+    <a href="#top" class="logo"><span class="hash">#</span>EAT — HASH&nbsp;EAT</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#signatures">Signatures</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="nav-phone">0321&nbsp;9345605</span>
+      <a class="btn btn-fire" href="https://wa.me/923219345605" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <span class="hero-hash">#</span>
+  <div class="wrap hero-inner">
+    <div class="reveal in">
+      <div class="hero-badge">📍 GPO Chowk, Talagang City</div>
+      <h1>Love at<br>first <span class="fire">bite.</span></h1>
+      <p class="lead">Smoky grills, loaded burgers, fresh-fired pizza and wraps — made hot, made fast, made for Talagang.</p>
+      <div class="hero-actions">
+        <a class="btn btn-fire" href="https://wa.me/923219345605" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:03219345605">📞 Call to Order</a>
+      </div>
+    </div>
+    <div class="hero-side reveal in">
+      <div class="rating-row">
+        <span class="rating-num">3.0</span>
+        <div>
+          <div class="stars">★★★☆☆</div>
+          <div class="rating-sub">18 Google reviews</div>
+        </div>
+      </div>
+      <hr>
+      <div class="info-line"><span>📍</span><span><b>GPO Chowk</b><br>Talagang, 48100</span></div>
+      <div class="info-line"><span>💵</span><span>Rs 1–1,000 per person</span></div>
+      <div class="info-line"><span><span class="status-dot"></span></span><span><b>Opens 12 PM</b><br>Closed now</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>#PIZZA</span>•<span>#BURGERS</span>•<span>#WRAPS</span>•<span>#SANDWICHES</span>•<span>#WINGSANDFRIES</span>•<span>#FASTFOOD</span>•
+    <span>#PIZZA</span>•<span>#BURGERS</span>•<span>#WRAPS</span>•<span>#SANDWICHES</span>•<span>#WINGSANDFRIES</span>•<span>#FASTFOOD</span>•
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1667329829058-ac191ba4a905?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Loaded cheeseburger, Hash Eat style" loading="lazy">
+      <div class="about-stat">
+        <div class="num">#1</div>
+        <div class="lbl">rule: love at first bite</div>
+      </div>
+    </div>
+    <div class="about-copy reveal">
+      <div class="eyebrow">Our story</div>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.6rem);color:var(--cream);margin-bottom:20px;">Built on the grill, <br>not on shortcuts.</h2>
+      <p>Hash Eat opened its doors at <b>GPO Chowk, Talagang City</b> with one simple idea: fast food doesn't have to mean rushed food. Every burger is stacked to order, every pizza comes out fresh, and every wrap is rolled tight enough to survive the ride home.</p>
+      <p>Whether you're grabbing a quick <b>Zinger Burger</b> between errands or ordering a full spread for the table, Hash Eat keeps the grill hot and the fries hotter.</p>
+      <div class="tag-row">
+        <span class="tag-chip">#SmokyGrills</span>
+        <span class="tag-chip">#FreshFired</span>
+        <span class="tag-chip">#LoveAtFirstBite</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU CATEGORIES ================= -->
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">On the menu</div>
+      <h2>Pick your craving.</h2>
+      <p>Six ways to get your fix — from wood-fired pizza to piled-high burgers. Every category is made fresh to order.</p>
+    </div>
+
+    <div class="cat-grid">
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Pizza" loading="lazy">
+        <div class="cat-overlay"></div>
+        <div class="cat-text"><div class="tagname">PIZZA</div><div class="sub">Fresh-fired, loaded with toppings</div></div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Burgers" loading="lazy">
+        <div class="cat-overlay"></div>
+        <div class="cat-text"><div class="tagname">BURGERS</div><div class="sub">Zinger, smokey grilled &amp; more</div></div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1671572579845-52270341950f?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Wraps" loading="lazy">
+        <div class="cat-overlay"></div>
+        <div class="cat-text"><div class="tagname">WRAPS</div><div class="sub">Rolled tight, packed with flavor</div></div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1606131731446-5568d87113aa?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Sandwiches" loading="lazy">
+        <div class="cat-overlay"></div>
+        <div class="cat-text"><div class="tagname">SANDWICHES</div><div class="sub">Classic and stacked</div></div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1637273484026-11d51fb64024?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Wings and Fries" loading="lazy">
+        <div class="cat-overlay"></div>
+        <div class="cat-text"><div class="tagname">WINGSANDFRIES</div><div class="sub">Crispy, spicy, shareable</div></div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1460306855393-0410f61241c7?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Fastfood" loading="lazy">
+        <div class="cat-overlay"></div>
+        <div class="cat-text"><div class="tagname">FASTFOOD</div><div class="sub">Quick bites, no compromise</div></div>
+      </div>
+    </div>
+
+    <div class="menu-note reveal">
+      <span>📋</span>
+      <span>Full menu with all items &amp; prices is available in-store and over WhatsApp — send us a message and we'll share the complete list.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIGNATURES ================= -->
+<section class="signatures" id="signatures">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Fan favorites</div>
+      <h2>Hash Eat signatures.</h2>
+      <p>The four dishes regulars order on repeat.</p>
+    </div>
+
+    <div class="sig-grid">
+      <div class="sig-card reveal">
+        <div class="sig-img"><img src="https://images.unsplash.com/photo-1508737027454-e6454ef45afd?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Zinger Burger" loading="lazy"></div>
+        <div class="sig-body">
+          <div class="sig-name">Zinger Burger</div>
+          <div class="sig-price">Rs 400</div>
+          <div class="sig-desc">Crispy fried chicken fillet, fresh lettuce, house sauce.</div>
+        </div>
+      </div>
+      <div class="sig-card reveal">
+        <div class="sig-img"><img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Smokey Grilled Burger" loading="lazy"></div>
+        <div class="sig-body">
+          <div class="sig-name">Smokey Grilled Burger</div>
+          <div class="sig-price">Rs 620</div>
+          <div class="sig-desc">Flame-grilled patty finished with smokehouse sauce.</div>
+        </div>
+      </div>
+      <div class="sig-card reveal">
+        <div class="sig-img"><img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Eat Wrap" loading="lazy"></div>
+        <div class="sig-body">
+          <div class="sig-name">Eat Wrap</div>
+          <div class="sig-price">Rs 650</div>
+          <div class="sig-desc">Grilled filling rolled tight with crisp veggies.</div>
+        </div>
+      </div>
+      <div class="sig-card reveal">
+        <div class="sig-img"><img src="https://images.unsplash.com/photo-1734987942068-a1a459d65d3d?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Hot Shot 8 pcs" loading="lazy"></div>
+        <div class="sig-body">
+          <div class="sig-name">Hot Shot — 8 Pcs</div>
+          <div class="sig-price">Ask in-store</div>
+          <div class="sig-desc">Golden fried wings, hot off the fryer.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Find us</div>
+      <h2>Come say hi.</h2>
+    </div>
+
+    <div class="visit-grid">
+      <div class="visit-card reveal">
+        <h3>Contact &amp; location</h3>
+        <div class="visit-row">
+          <div class="visit-ic">📍</div>
+          <div><b>Address</b><span>GPO Chowk, Talagang, 48100, Pakistan</span></div>
+        </div>
+        <div class="visit-row">
+          <div class="visit-ic">📞</div>
+          <div><b>Phone</b><span>0321 9345605</span></div>
+        </div>
+        <div class="visit-row">
+          <div class="visit-ic">💬</div>
+          <div><b>WhatsApp orders</b><span>Fastest way to place a takeaway order</span></div>
+        </div>
+        <div class="visit-row">
+          <div class="visit-ic">⭐</div>
+          <div><b>Rating</b><span>3.0 out of 5 · 18 reviews</span></div>
+        </div>
+        <div class="visit-actions">
+          <a class="btn btn-fire" href="https://wa.me/923219345605" target="_blank" rel="noopener">Message on WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:03219345605">Call now</a>
+        </div>
+      </div>
+
+      <div class="hours-card reveal">
+        <div class="open-pill"><span class="status-dot"></span> Opens 12 PM daily</div>
+        <div class="hours-row"><span>Monday – Sunday</span><span>12:00 PM – Late</span></div>
+        <div class="hours-row"><span>Avg. spend</span><span>Rs 1 – 1,000 / person</span></div>
+        <div class="hours-row"><span>Category</span><span>Pizza Restaurant</span></div>
+        <div class="hours-row"><span>Reported by</span><span>9 people</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="hash">#</span>EAT — HASH&nbsp;EAT</div>
+        <p>Talagang City's home for smoky grills, loaded burgers and fresh-fired pizza. Love at first bite.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="#about">About</a>
+          <a href="#menu">Menu</a>
+          <a href="#signatures">Signatures</a>
+          <a href="#visit">Visit</a>
+        </div>
+        <div class="foot-col">
+          <h4>Order</h4>
+          <a href="https://wa.me/923219345605" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="tel:03219345605">Call</a>
+        </div>
+        <div class="foot-col">
+          <h4>Visit</h4>
+          <a href="#visit">GPO Chowk, Talagang</a>
+          <a href="#visit">Opens 12 PM</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Hash Eat, Talagang City. All rights reserved.</span>
+      <span>Designed for #EAT — Love at First Bite</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky header state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile nav toggle
+  const toggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
